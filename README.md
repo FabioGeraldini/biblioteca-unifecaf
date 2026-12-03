@@ -28,12 +28,14 @@ O projeto transforma o protótipo de baixa fidelidade fornecido pela instituiç�
 - Smartphone (até 600px): livros em 1 coluna e seções empilhadas
 
 ## Estrutura do projeto
+```
 biblioteca-unifecaf/
 ├── index.html
 ├── css/
 │   └── style.css
 └── assets/
     └── imagens/
+```
 
 ## Créditos
 Fotografias: Unsplash e Pexels. Endereços, telefone e e-mail do site são fictícios.
