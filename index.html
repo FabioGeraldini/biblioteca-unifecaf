@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport: faz o site se ajustar à largura do celular (essencial para responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca Digital UniFECAF: conheça o acervo, as unidades e os serviços de apoio ao estudo.">
+  <title>Biblioteca Digital UniFECAF</title>
+
+  <!-- Fontes do Google Fonts: Poppins (títulos) e Open Sans (texto corrido) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Folha de estilos do projeto -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Link de acessibilidade: quem usa teclado pula o menu e vai direto ao conteúdo -->
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- ================= CABEÇALHO E MENU ================= -->
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="marca" href="#inicio">Biblioteca Digital <span>UniFECAF</span></a>
+
+      <nav class="menu" aria-label="Menu principal">
+        <ul class="menu__lista">
+          <li><a href="#biblioteca">Biblioteca</a></li>
+          <li><a href="#livros">Livros</a></li>
+          <li><a href="#unidades">Unidades</a></li>
+          <li><a href="#contatos">Contatos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ================= BANNER PRINCIPAL ================= -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <img class="hero__imagem"
+           src="assets/imagens/banner-principal.jpg"
+           alt="Corredor de biblioteca com estantes pretas cheias de livros, iluminado por luz do sol"
+           width="1600" height="1066">
+      <div class="hero__texto">
+        <h1 id="titulo-hero">Biblioteca Digital UniFECAF</h1>
+        <p>Livros, materiais acadêmicos e apoio ao estudo reunidos em um só lugar.</p>
+        <a class="botao" href="#livros">Ver os livros</a>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE A NOSSA BIBLIOTECA ================= -->
+    <section class="secao secao--sobre" id="biblioteca" aria-labelledby="titulo-biblioteca">
+      <div class="container">
+        <h2 id="titulo-biblioteca">Sobre a nossa biblioteca</h2>
+
+        <!-- Texto | imagem | texto (como no protótipo) -->
+        <div class="sobre">
+          <p>
+            A Biblioteca Digital UniFECAF reúne livros, materiais acadêmicos e
+            conteúdos de apoio em um ambiente simples de navegar. Aqui você
+            encontra obras de diferentes áreas, organizadas por categoria, para
+            estudar quando e onde precisar.
+          </p>
+
+          <img class="sobre__imagem"
+               src="assets/imagens/sobre-biblioteca.jpg"
+               alt="Mesa de madeira com cadeira diante de uma janela, ao lado de uma estante de livros"
+               width="800" height="533" loading="lazy">
+
+          <p>
+            Além do acervo online, a biblioteca conta com unidades físicas que
+            oferecem salas de estudo, computadores e atendimento de
+            bibliotecários. Nosso objetivo é aproximar o estudante do
+            conhecimento e tornar a pesquisa mais fácil no dia a dia da
+            graduação.
+          </p>
+        </div>
+
+        <!-- Galeria com 4 imagens pequenas -->
+        <ul class="galeria">
+          <li>
+            <figure>
+              <img src="assets/imagens/sobre-1.jpg"
+                   alt="Duas mãos segurando um livro aberto no ar, sob uma luz azul-esverdeada"
+                   width="800" height="800" loading="lazy">
+              <figcaption>Livros de todas as áreas</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="assets/imagens/sobre-2.jpg"
+                   alt="Mesa de trabalho com notebook azul, óculos e caneta"
+                   width="800" height="800" loading="lazy">
+              <figcaption>Estudo online</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="assets/imagens/sobre-3.jpg"
+                   alt="Pilha de livros de arte com uma vela e uma xícara de cerâmica por cima"
+                   width="800" height="756" loading="lazy">
+              <figcaption>Arte e cultura</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="assets/imagens/sobre-4.jpg"
+                   alt="Pessoa lendo um livro aberto no colo, com um copo de café e um biscoito nas mãos"
+                   width="800" height="800" loading="lazy">
+              <figcaption>Leitura sem pressa</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= FAIXA DE IMAGEM ================= -->
+    <figure class="faixa">
+      <img src="assets/imagens/banner-estudantes.jpg"
+           alt="Grupo de estudantes conversando e estudando juntos em uma sala de aula"
+           width="1600" height="900" loading="lazy">
+    </figure>
+
+    <!-- ================= NOSSOS LIVROS ================= -->
+    <section class="secao secao--livros" id="livros" aria-labelledby="titulo-livros">
+      <div class="container">
+        <h2 id="titulo-livros">Nossos livros</h2>
+        <p class="secao__intro">Conheça alguns destaques do acervo, de diferentes áreas do conhecimento.</p>
+
+        <!-- Lista com 6 cards: 3 por linha no computador (a grade é feita no CSS) -->
+        <ul class="livros">
+
+          <li>
+            <article class="card-livro">
+              <img src="assets/imagens/livro-1.jpg"
+                   alt="Notebook aberto com código de programação na tela"
+                   width="800" height="800" loading="lazy">
+              <div class="card-livro__corpo">
+                <p class="card-livro__area">Tecnologia</p>
+                <h3>Fundamentos de Programação Web</h3>
+                <p>Introdução prática a HTML, CSS e lógica para quem está começando na área.</p>
+                <a class="botao" href="#contatos">Saiba mais<span class="sr-only"> sobre Fundamentos de Programação Web</span></a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card-livro">
+              <img src="assets/imagens/livro-2.jpg"
+                   alt="Mesa de reunião vista de cima, com notebooks, cadernos e mãos de pessoas trabalhando em equipe"
+                   width="800" height="800" loading="lazy">
+              <div class="card-livro__corpo">
+                <p class="card-livro__area">Administração</p>
+                <h3>Gestão de Pessoas e Liderança</h3>
+                <p>Técnicas de comunicação, motivação e condução de equipes.</p>
+                <a class="botao" href="#contatos">Saiba mais<span class="sr-only"> sobre Gestão de Pessoas e Liderança</span></a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card-livro">
+              <img src="assets/imagens/livro-3.jpg"
+                   alt="Martelo de juiz de madeira ao lado de um livro de capa escura"
+                   width="800" height="533" loading="lazy">
+              <div class="card-livro__corpo">
+                <p class="card-livro__area">Direito</p>
+                <h3>Introdução ao Direito Civil</h3>
+                <p>Conceitos essenciais sobre contratos, obrigações e direitos do cidadão.</p>
+                <a class="botao" href="#contatos">Saiba mais<span class="sr-only"> sobre Introdução ao Direito Civil</span></a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card-livro">
+              <img src="assets/imagens/livro-4.jpg"
+                   alt="Estetoscópio rosa sobre uma superfície clara, com sombras de persiana"
+                   width="800" height="775" loading="lazy">
+              <div class="card-livro__corpo">
+                <p class="card-livro__area">Saúde</p>
+                <h3>Anatomia Humana Ilustrada</h3>
+                <p>Guia visual dos sistemas do corpo humano para estudo e revisão.</p>
+                <a class="botao" href="#contatos">Saiba mais<span class="sr-only"> sobre Anatomia Humana Ilustrada</span></a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card-livro">
+              <img src="assets/imagens/livro-5.jpg"
+                   alt="Calculadora branca sobre um fundo cinza"
+                   width="800" height="800" loading="lazy">
+              <div class="card-livro__corpo">
+                <p class="card-livro__area">Exatas e Finanças</p>
+                <h3>Matemática Financeira Aplicada</h3>
+                <p>Juros, investimentos e análise financeira com exemplos do dia a dia.</p>
+                <a class="botao" href="#contatos">Saiba mais<span class="sr-only"> sobre Matemática Financeira Aplicada</span></a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="card-livro">
+              <img src="assets/imagens/livro-6.jpg"
+                   alt="Mão escrevendo com uma caneta em um caderno aberto"
+                   width="800" height="800" loading="lazy">
+              <div class="card-livro__corpo">
+                <p class="card-livro__area">Humanas</p>
+                <h3>Psicologia do Aprendizado</h3>
+                <p>Como aprendemos e quais estratégias ajudam a estudar com mais eficiência.</p>
+                <a class="botao" href="#contatos">Saiba mais<span class="sr-only"> sobre Psicologia do Aprendizado</span></a>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= AS UNIDADES ================= -->
+    <section class="secao secao--unidades" id="unidades" aria-labelledby="titulo-unidades">
+      <div class="container">
+        <h2 id="titulo-unidades">As unidades</h2>
+
+        <div class="unidades">
+
+          <article class="unidade">
+            <img src="assets/imagens/unidade-1.jpg"
+                 alt="Prédio de três andares com fachada de blocos vazados, cercado por gramado"
+                 width="800" height="838" loading="lazy">
+            <div class="unidade__texto">
+              <h3>Unidade Centro</h3>
+              <p>
+                Reúne o acervo geral da biblioteca, com salas de estudo em grupo
+                e um espaço de consulta com apoio de bibliotecários.
+              </p>
+              <address>Rua das Acácias, 120 – Centro, São Paulo/SP</address>
+              <p class="unidade__horario">Segunda a sexta, das 8h às 22h.</p>
+            </div>
+          </article>
+
+          <article class="unidade">
+            <img src="assets/imagens/unidade-2.jpg"
+                 alt="Prédio moderno de fachada de vidro azul ao lado de uma grande escadaria"
+                 width="800" height="800" loading="lazy">
+            <div class="unidade__texto">
+              <h3>Unidade Zona Sul</h3>
+              <p>
+                Tem foco em Saúde e Exatas, com cabines de estudo individual,
+                mesas amplas e bastante luz natural.
+              </p>
+              <address>Avenida das Palmeiras, 450 – Zona Sul, São Paulo/SP</address>
+              <p class="unidade__horario">Segunda a sexta, das 8h às 22h. Sábado, das 9h às 13h.</p>
+            </div>
+          </article>
+
+          <article class="unidade">
+            <img src="assets/imagens/unidade-3.jpg"
+                 alt="Laboratório com mesas de trabalho, computadores e equipamentos eletrônicos ao lado de grandes janelas"
+                 width="800" height="516" loading="lazy">
+            <div class="unidade__texto">
+              <h3>Unidade Zona Norte</h3>
+              <p>
+                Voltada à tecnologia, com laboratório de informática,
+                computadores para pesquisa e espaço para projetos práticos.
+              </p>
+              <address>Rua do Ipê, 85 – Zona Norte, São Paulo/SP</address>
+              <p class="unidade__horario">Segunda a sexta, das 9h às 21h.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATOS ================= -->
+    <section class="secao secao--contatos" id="contatos" aria-labelledby="titulo-contatos">
+      <div class="container contatos">
+        <div class="contatos__texto">
+          <h2 id="titulo-contatos">Contatos</h2>
+          <p>
+            Precisa de ajuda para encontrar um material ou reservar uma sala de
+            estudo? Fale com a equipe da biblioteca pelos canais abaixo.
+          </p>
+          <p>
+            O atendimento é feito por bibliotecários, que também orientam sobre
+            normas de trabalhos acadêmicos e uso da plataforma.
+          </p>
+
+          <ul class="contatos__lista">
+            <li><strong>E-mail:</strong> <a href="mailto:biblioteca@example.com">biblioteca@example.com</a></li>
+            <li><strong>Telefone:</strong> <a href="tel:+551140000000">(11) 4000-0000</a></li>
+            <li><strong>Atendimento:</strong> segunda a sexta, das 8h às 20h</li>
+          </ul>
+        </div>
+
+        <img class="contatos__imagem"
+             src="assets/imagens/contato.jpg"
+             alt="Escritório amplo e claro com mesas de trabalho, computadores e pessoas atendendo"
+             width="800" height="534" loading="lazy">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape">
+    <div class="container">
+      <p>© 2026 Biblioteca Digital UniFECAF. Projeto acadêmico da disciplina Design Web.</p>
+      <p>Endereços, telefone e e-mail são fictícios. Fotografias: Unsplash e Pexels.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

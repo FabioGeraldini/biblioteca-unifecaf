@@ -1,0 +1,645 @@
+/* =====================================================
+   BIBLIOTECA DIGITAL UNIFECAF - style.css
+   Organização do arquivo:
+   1. Variáveis (cores, fontes, medidas)
+   2. Reset e base
+   3. Acessibilidade (foco, link de pular, texto oculto)
+   4. Componentes reutilizáveis (container, seção, botão)
+   5. Cabeçalho e menu
+   6. Banner principal
+   7. Sobre a nossa biblioteca
+   8. Faixa de imagem
+   9. Nossos livros
+  10. As unidades
+  11. Contatos
+  12. Rodapé
+  13. Responsividade (tablet e smartphone)
+   ===================================================== */
+
+
+/* ===== 1. VARIÁVEIS ===== */
+:root {
+  /* Cores (referência: identidade visual da UniFECAF) */
+  --azul: #0B5CAB;
+  --azul-escuro: #0A2540;
+  --azul-claro: #CFE0F3;
+  --verde: #2ECC8F;
+  --verde-escuro: #12805C;
+  --cinza-claro: #F2F5F9;
+  --borda: #D5DEE8;
+  --texto: #1B1F24;
+  --branco: #FFFFFF;
+
+  /* Fontes (a segunda e a terceira são alternativas, caso a primeira não carregue) */
+  --fonte-titulo: "Poppins", "Segoe UI", Arial, sans-serif;
+  --fonte-texto: "Open Sans", "Segoe UI", Arial, sans-serif;
+
+  /* Medidas */
+  --raio: 8px;
+  --largura-max: 1120px;
+}
+
+
+/* ===== 2. RESET E BASE ===== */
+
+/* Faz largura e altura já contarem borda e espaçamento interno */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Evita que o menu fixo cubra o título ao clicar num link de âncora */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--branco);
+}
+
+/* Imagens nunca passam da largura do espaço onde estão */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--azul);
+}
+
+
+/* ===== 3. ACESSIBILIDADE ===== */
+
+/* Contorno visível quando se navega pelo teclado (azul em fundo claro) */
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* Em fundos escuros o contorno é verde, para continuar visível */
+.topo :focus-visible,
+.hero :focus-visible,
+.secao--sobre :focus-visible,
+.secao--unidades :focus-visible,
+.rodape :focus-visible {
+  outline-color: var(--verde);
+}
+
+/* "Pular para o conteúdo": escondido até receber foco pelo teclado */
+.pular-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--azul-escuro);
+  background: var(--branco);
+  border-radius: 6px;
+}
+
+.pular-link:focus {
+  top: 1rem;
+}
+
+/* Texto escondido da tela, mas lido por leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Rolagem suave, só para quem não pediu menos movimento no sistema */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .botao,
+  .menu__lista a {
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+}
+
+
+/* ===== 4. COMPONENTES REUTILIZÁVEIS ===== */
+
+/* Caixa central com largura máxima e margem lateral mínima de 1,25rem */
+.container {
+  width: min(100% - 2.5rem, var(--largura-max));
+  margin-inline: auto;
+}
+
+.secao {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.secao h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+}
+
+/* Barra verde sob cada título de seção */
+.secao h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: 0.75rem;
+  background: var(--verde);
+  border-radius: 2px;
+}
+
+.secao__intro {
+  max-width: 60ch;
+  margin-bottom: 2rem;
+}
+
+/* Botão (azul por padrão; no banner ele muda para verde) */
+.botao {
+  display: inline-block;
+  padding: 0.8rem 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--branco);
+  text-decoration: none;
+  background: var(--azul);
+  border: 2px solid var(--azul);
+  border-radius: 6px;
+}
+
+.botao:hover {
+  background: var(--azul-escuro);
+  border-color: var(--azul-escuro);
+}
+
+
+/* ===== 5. CABEÇALHO E MENU ===== */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--azul-escuro);
+  border-bottom: 3px solid var(--verde);
+}
+
+.topo__interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  width: min(100% - 2.5rem, var(--largura-max));
+  margin-inline: auto;
+  padding-block: 0.75rem;
+}
+
+.marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.marca span {
+  color: var(--verde);
+}
+
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.menu__lista a {
+  display: block;
+  padding: 0.5rem 0.25rem;
+  font-weight: 600;
+  color: var(--branco);
+  text-decoration: none;
+}
+
+/* Linha verde sob o link, sem mexer no tamanho do menu */
+.menu__lista a:hover {
+  box-shadow: inset 0 -3px 0 var(--verde);
+}
+
+
+/* ===== 6. BANNER PRINCIPAL ===== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(360px, 62vh, 600px);
+  overflow: hidden;
+  color: var(--branco);
+  background: var(--azul-escuro);
+}
+
+/* A foto preenche todo o banner, cortada sem distorcer */
+.hero__imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+/* Camada escura sobre a foto: garante o contraste do texto branco */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 37, 64, 0.80) 0%,
+    rgba(10, 37, 64, 0.62) 45%,
+    rgba(10, 37, 64, 0.10) 100%
+  );
+}
+
+.hero__texto {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2.5rem, var(--largura-max));
+  margin-inline: auto;
+  padding-block: 2rem clamp(2rem, 6vw, 4rem);
+}
+
+.hero h1 {
+  max-width: 16ch;
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  line-height: 1.1;
+}
+
+.hero p {
+  max-width: 42ch;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.hero .botao {
+  color: var(--azul-escuro);
+  background: var(--verde);
+  border-color: var(--verde);
+}
+
+.hero .botao:hover {
+  background: var(--branco);
+  border-color: var(--branco);
+}
+
+
+/* ===== 7. SOBRE A NOSSA BIBLIOTECA ===== */
+.secao--sobre {
+  color: var(--branco);
+  background: var(--azul-escuro);
+}
+
+/* Texto | imagem | texto, em três colunas iguais */
+.sobre {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.sobre p {
+  margin: 0;
+}
+
+.sobre__imagem {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio);
+}
+
+/* Galeria de 4 imagens pequenas */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.galeria figure {
+  margin: 0;
+}
+
+.galeria img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--raio);
+}
+
+.galeria figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+
+/* ===== 8. FAIXA DE IMAGEM ===== */
+.faixa {
+  margin: 0;
+}
+
+.faixa img {
+  width: 100%;
+  height: clamp(220px, 32vw, 420px);
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+
+/* ===== 9. NOSSOS LIVROS ===== */
+.secao--livros {
+  background: var(--cinza-claro);
+}
+
+.secao--livros h2 {
+  color: var(--azul-escuro);
+}
+
+/* Grade de 3 colunas iguais (2 linhas com os 6 livros) */
+.livros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Todos os cards da mesma linha ficam com a mesma altura */
+.card-livro {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.card-livro img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card-livro__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.card-livro__area {
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
+.card-livro h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--azul-escuro);
+}
+
+.card-livro__corpo p:not(.card-livro__area) {
+  margin-bottom: 1.25rem;
+}
+
+/* O botão desce para o fim do card, alinhado entre os cards vizinhos */
+.card-livro .botao {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+
+/* ===== 10. AS UNIDADES ===== */
+.secao--unidades {
+  color: var(--branco);
+  background: var(--azul-escuro);
+}
+
+.unidades {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+/* Imagem à esquerda, texto à direita */
+.unidade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.unidade img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 55%;
+  border-radius: var(--raio);
+}
+
+.unidade h3 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.unidade address {
+  margin-bottom: 0.25rem;
+  font-style: normal;
+  color: var(--azul-claro);
+}
+
+.unidade__horario {
+  margin: 0;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+
+/* ===== 11. CONTATOS ===== */
+.secao--contatos {
+  background: var(--branco);
+}
+
+.secao--contatos h2 {
+  color: var(--azul-escuro);
+}
+
+/* Texto à esquerda, imagem à direita */
+.contatos {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.contatos__texto p {
+  max-width: 60ch;
+}
+
+.contatos__lista {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.contatos__lista strong {
+  color: var(--azul-escuro);
+}
+
+.contatos__lista a:hover {
+  color: var(--azul-escuro);
+}
+
+.contatos__imagem {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--raio);
+}
+
+
+/* ===== 12. RODAPÉ ===== */
+.rodape {
+  padding-block: 2rem;
+  font-size: 0.9rem;
+  color: var(--branco);
+  text-align: center;
+  background: var(--azul-escuro);
+  border-top: 3px solid var(--verde);
+}
+
+.rodape p {
+  margin: 0 0 0.25rem;
+}
+
+.rodape p:last-child {
+  margin: 0;
+  color: var(--azul-claro);
+}
+
+
+/* ===== 13. RESPONSIVIDADE ===== */
+
+/* ----- Tablet: telas de até 992px ----- */
+@media (max-width: 992px) {
+
+  /* Sobre: texto, imagem e texto passam a ficar um embaixo do outro */
+  .sobre {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .sobre p {
+    max-width: 65ch;
+  }
+
+  .sobre__imagem {
+    aspect-ratio: 2 / 1;
+  }
+
+  /* Galeria: 4 imagens viram 2 por linha */
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Livros: 3 colunas viram 2 */
+  .livros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contatos: texto e imagem empilhados */
+  .contatos {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contatos__imagem {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* ----- Smartphone: telas de até 600px ----- */
+@media (max-width: 600px) {
+
+  /* Menu: logo em cima, links embaixo, e sem ficar fixo para não ocupar a tela */
+  html {
+    scroll-padding-top: 0;
+  }
+
+  .topo {
+    position: static;
+  }
+
+  .topo__interno {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menu__lista {
+    justify-content: center;
+    gap: 0 1rem;
+  }
+
+  .hero {
+    min-height: 380px;
+  }
+
+  /* Livros: 1 card por linha */
+  .livros {
+    grid-template-columns: 1fr;
+  }
+
+  /* Unidades: imagem em cima, texto embaixo */
+  .unidade {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .sobre__imagem,
+  .contatos__imagem {
+    aspect-ratio: 4 / 3;
+  }
+}
